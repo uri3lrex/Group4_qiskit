@@ -5,6 +5,8 @@ Drive the provided harness (qnetsim.py) to implement the three graded
 entry points. Signatures are normative; the autograder imports them.
 
 Only numpy + standard library + qnetsim may be used.
+
+Used AI-assistant: run_variant_scenario was written with help from Chatgpt and reviewed by Group 4.
 """
 import math
 
@@ -118,7 +120,7 @@ def run_two_hop(params, sim_time_ms, seed) -> dict:
     #print("Remaining pairs:", {
     #    link_id: len(pairs)
     #    for link_id, pairs in simulator.state.pairs.items()
-    #})
+    #}) debugging statement
 
     # calculate rate and mean fidelity
     results = summarise(simulator.delivered, sim_time_ms)
@@ -223,11 +225,31 @@ def run_variant_scenario(params, sim_time_ms, seed, policy) -> dict:
     )
 
     # calculate rate, mean fidelity, p95 latency, pairs consumed per delivery
-    delivered_count = len(served_fidelities)
+    # Calculate rate, mean fidelity, p95 latency,
+    # and pairs consumed per delivery
+
+    delivered_count = len(simulator.delivered)
+
     rate = delivered_count / (sim_time_ms / 1000.0)
-    mean_fidelity = (float(np.mean(served_fidelities)) if served_fidelities else 0.0)
-    p95_latency = (float(np.percentile(latencies, 95))if latencies else 0.0)
-    pairs_consumed_per_delivery = (simulator.state.stats["generated"] / max(1, delivered_count))
+
+    mean_fidelity = (
+        float(np.mean([p.fidelity for p in simulator.delivered]))
+        if simulator.delivered else 0.0
+    )
+
+    p95_latency = (
+        float(np.percentile(latencies, 95))
+        if latencies else 0.0
+    )
+
+    pairs_consumed_per_delivery = (
+        simulator.state.stats["generated"] / max(1, delivered_count)
+    )
+    #delivered_count = len(served_fidelities)
+    #rate = simulator.delivered / (sim_time_ms / 1000.0)
+    #mean_fidelity = (float(np.mean(served_fidelities)) if served_fidelities else 0.0)
+    #p95_latency = (float(np.percentile(latencies, 95))if latencies else 0.0)
+    #pairs_consumed_per_delivery = (simulator.state.stats["generated"] / max(1, delivered_count))
 
     return {
         "rate": rate,
