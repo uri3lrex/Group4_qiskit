@@ -251,8 +251,6 @@ def run_variant_scenario(params, sim_time_ms, seed, policy) -> dict:
     #p95_latency = (float(np.percentile(latencies, 95))if latencies else 0.0)
     #pairs_consumed_per_delivery = (simulator.state.stats["generated"] / max(1, delivered_count))
 
-    #print(    f"Requests served: {len(served_fidelities)} | "    f"Requests waiting: {len(unserved_request)} | "    f"Buffered pairs: {len(end_to_end_buffer)}")
-
     return {
         "rate": rate,
         "mean_fidelity": mean_fidelity,
